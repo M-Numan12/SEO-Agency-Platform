@@ -7,7 +7,8 @@ import {
   ArrowUpRight,
   Send,
   CheckCircle2,
-  Sparkles
+  Sparkles,
+  ShieldCheck
 } from 'lucide-react';
 import { contact } from '../config/contact.js';
 import { saveInquiry } from '../services/inquiries.js';

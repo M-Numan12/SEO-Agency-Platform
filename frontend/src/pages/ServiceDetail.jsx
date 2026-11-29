@@ -9,7 +9,8 @@ import {
   Clock,
   MessageCircle,
   ChevronDown,
-  BarChart3
+  BarChart3,
+  Zap
 } from 'lucide-react';
 import useContent from '../hooks/useContent.js';
 import { getService, getServices } from '../services/api.js';

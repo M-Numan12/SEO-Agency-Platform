@@ -21,7 +21,9 @@ import {
   Globe,
   Check,
   X as CloseIcon,
-  Send
+  Send,
+  TrendingUp,
+  Target
 } from 'lucide-react';
 import { getBlogs, getServices } from '../services/api.js';
 import useContent from '../hooks/useContent.js';
