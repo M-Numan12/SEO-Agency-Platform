@@ -14,7 +14,8 @@ import {
   FilePlus2,
   Network,
   Megaphone,
-  Briefcase
+  Briefcase,
+  Sparkles
 } from 'lucide-react';
 import { getServices } from '../services/api.js';
 import { defaultServices } from '../data/defaultContent.js';
@@ -22,14 +23,62 @@ import RankShelterIcon from './RankShelterIcon.jsx';
 import './Header.scss';
 
 const serviceIconMap = {
-  'website-audit': { icon: FileSearch, color: '#2563eb', bg: '#eff6ff' },
-  'on-page-seo': { icon: FileCheck, color: '#059669', bg: '#ecfdf5' },
-  'content-writing': { icon: PenTool, color: '#0891b2', bg: '#ecfeff' },
-  'link-building': { icon: Link2, color: '#6366f1', bg: '#eef2ff' },
-  'guest-posting': { icon: Globe, color: '#ea580c', bg: '#fff7ed' },
-  'link-insertion': { icon: FilePlus2, color: '#0284c7', bg: '#f0f9ff' },
-  'pbn-backlinks': { icon: Network, color: '#0f766e', bg: '#f0fdfa' },
-  'digital-pr': { icon: Megaphone, color: '#7c3aed', bg: '#f5f3ff' },
+  'website-audit': {
+    icon: FileSearch,
+    color: '#2563eb',
+    bg: '#eff6ff',
+    badge: 'DIAGNOSIS',
+    tagline: 'Technical crawl & Core Web Vitals audit',
+  },
+  'on-page-seo': {
+    icon: FileCheck,
+    color: '#059669',
+    bg: '#ecfdf5',
+    badge: 'CORE SEO',
+    tagline: 'Entity schema & content taxonomy',
+  },
+  'content-writing': {
+    icon: PenTool,
+    color: '#0891b2',
+    bg: '#ecfeff',
+    badge: 'HIGH INTENT',
+    tagline: 'Commercial copy engineered to rank & convert',
+  },
+  'link-building': {
+    icon: Link2,
+    color: '#6366f1',
+    bg: '#eef2ff',
+    badge: 'AUTHORITY',
+    tagline: 'High-DR contextual niche backlinks',
+  },
+  'guest-posting': {
+    icon: Globe,
+    color: '#ea580c',
+    bg: '#fff7ed',
+    badge: 'MEDIA',
+    tagline: 'Editorial placements on top industry blogs',
+  },
+  'link-insertion': {
+    icon: FilePlus2,
+    color: '#0284c7',
+    bg: '#f0f9ff',
+    badge: 'FAST INDEX',
+    tagline: 'Curated links in aged, ranking pages',
+  },
+  'pbn-backlinks': {
+    icon: Network,
+    color: '#0f766e',
+    bg: '#f0fdfa',
+    badge: 'POWER',
+    tagline: 'High-metric aged authority network signals',
+  },
+  'digital-pr': {
+    icon: Megaphone,
+    color: '#7c3aed',
+    bg: '#f5f3ff',
+    badge: 'VIRAL PR',
+    tagline: 'Mainstream press & journalist citations',
+  },
 };
 
 export default function Header() {
@@ -135,10 +184,20 @@ export default function Header() {
               </button>
             </div>
 
-            {/* SERVICES OVERVIEW DROPDOWN (2-COLUMN GRID) */}
+            {/* SERVICES OVERVIEW DROPDOWN (PREMIUM MEGA PANEL) */}
             <div id="services-submenu" className="nav-dropdown-panel services-mega-panel">
               <div className="dropdown-mega-header">
-                <h3>Services Overview</h3>
+                <div className="header-meta">
+                  <span className="mega-eyebrow">
+                    <Sparkles size={13} /> SPECIALIZED ARCHITECTURES
+                  </span>
+                  <h3>Services Overview</h3>
+                  <p>Engineered for organic search dominance and compounding revenue</p>
+                </div>
+                <Link to="/contact" onClick={closeMenu} className="mega-header-cta">
+                  <span>Free Audit</span>
+                  <ArrowUpRight size={13} />
+                </Link>
               </div>
 
               <div className="services-2col-grid">
@@ -147,6 +206,8 @@ export default function Header() {
                     icon: Briefcase,
                     color: '#0ba97e',
                     bg: '#e6f9f3',
+                    badge: 'SPECIALTY',
+                    tagline: service.description?.slice(0, 48) + '...' || 'Enterprise search optimization',
                   };
                   const IconComponent = meta.icon;
 
@@ -161,17 +222,29 @@ export default function Header() {
                         className="service-icon-box"
                         style={{ color: meta.color, background: meta.bg }}
                       >
-                        <IconComponent size={19} />
+                        <IconComponent size={20} />
                       </span>
-                      <span className="service-title-text">{service.name}</span>
+                      <div className="service-text-wrap">
+                        <div className="service-name-row">
+                          <span className="service-title-text">{service.name}</span>
+                          {meta.badge && <span className="service-micro-badge">{meta.badge}</span>}
+                        </div>
+                        <p className="service-tagline-text">{meta.tagline}</p>
+                      </div>
+                      <ArrowRight size={14} className="hover-arrow-icon" />
                     </Link>
                   );
                 })}
               </div>
 
               <div className="dropdown-mega-footer">
+                <div className="footer-tip">
+                  <span className="live-dot-pulse"></span>
+                  <span>Custom Retainers & 24/7 Monitoring Available</span>
+                </div>
                 <Link to="/services" onClick={closeMenu} className="view-all-link">
-                  <span>View All 8 Specialized Architectures</span> <ArrowRight size={15} />
+                  <span>View All 8 Architectures</span>
+                  <ArrowRight size={14} />
                 </Link>
               </div>
             </div>
