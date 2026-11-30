@@ -23,6 +23,7 @@ export default function Footer() {
             </span>
             <span className="brand-name">
               RankShelter<b>.</b>
+              <small>SEO & DIGITAL MARKETING</small>
             </span>
           </Link>
           <p className="footer-tagline">
