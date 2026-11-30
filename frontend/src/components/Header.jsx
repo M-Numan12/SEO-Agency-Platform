@@ -27,7 +27,7 @@ const serviceIconMap = {
     icon: FileSearch,
     color: '#2563eb',
     bg: '#eff6ff',
-    badge: 'DIAGNOSIS',
+    badge: 'FREE',
     tagline: 'Technical crawl & Core Web Vitals audit',
   },
   'on-page-seo': {
@@ -227,7 +227,11 @@ export default function Header() {
                       <div className="service-text-wrap">
                         <div className="service-name-row">
                           <span className="service-title-text">{service.name}</span>
-                          {meta.badge && <span className="service-micro-badge">{meta.badge}</span>}
+                          {meta.badge && (
+                            <span className={`service-micro-badge ${meta.badge === 'FREE' ? 'badge-free' : ''}`}>
+                              {meta.badge}
+                            </span>
+                          )}
                         </div>
                         <p className="service-tagline-text">{meta.tagline}</p>
                       </div>

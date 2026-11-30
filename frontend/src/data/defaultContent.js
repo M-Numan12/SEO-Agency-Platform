@@ -7,7 +7,7 @@ export const defaultServices = [
     content:
       'A thorough website audit is the foundational first step to search dominance. We perform a microscopic examination of your entire domain: technical architecture, crawl budgets, Core Web Vitals performance, XML sitemaps, canonical tags, schema structured data, indexation depth, and backlink profile health. You receive an actionable, prioritized roadmap detailing exactly what is holding your domain back and how to fix it.',
     icon: 'audit',
-    badge: 'DEEP DIAGNOSIS',
+    badge: '100% FREE',
     imageUrl:
       'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
     metaTitle: 'Professional Website SEO Audit Services | RankShelter',
